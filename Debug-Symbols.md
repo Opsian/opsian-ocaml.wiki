@@ -2,20 +2,22 @@
 
 Opsian needs to know symbol information about a running process in order to provide  useful information to users about what is taking up time in their process. There are three key pieces of information that we need to know:
 
- * Function + Ocaml Module names
+ * Function + OCaml Module names
  * Line numbers
  * Source code files
  * Optionally binary files if we're missing debug symbols.
+
+At the moment we can't read debug symbols for inlined OCaml functions
 
 ## Debug Information Types
 
 ### ELF
 
-ELF defines the file format for linux object code and libraries. It includes a symbol table with useful information for function names, source file names and line numbers. Unfortunately Ocaml doesn't seem to generate ELF symbol information.
+ELF defines the file format for linux object code and libraries. It includes a symbol table with useful information for function names, source file names and line numbers. Unfortunately OCaml doesn't seem to generate ELF symbol information correctly.
 
 ### DWARF
 
-DWARF is a debugging information format that complements Elf. Dwarf information is produced by the Ocaml compiler and is our primary source of symbol information.  
+DWARF is a debugging information format that complements Elf. Dwarf information is produced by the OCaml compiler and is our primary source of symbol information.  
 
 ## Libraries
 
@@ -23,7 +25,7 @@ We don't want to write a custom parser for dwarf or elf information so we use a 
 
 ### libbacktrace
 
-BSD License, maintained, pure C library that can lookup both dwarf and elf information. Works ok in testing for native code libraries with both C and C++. Its pcinfo function doesn't lookup Ocaml function names but syminfo works so we end up using both.
+BSD License, maintained, pure C library that can lookup both dwarf and elf information. Works ok in testing for native code libraries with both C and C++. Its pcinfo function doesn't lookup OCaml function names but syminfo works so we end up using both.
 
 ### libdl
 
