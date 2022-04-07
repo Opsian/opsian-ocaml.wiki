@@ -16,12 +16,49 @@ In order to use the Opsian agent, you need to add `opsian` as a dependency in yo
 
 Here's an example of these options being used in conjunction with each other:
 
-```export OPSIAN_OPTS="prometheusPort=9100,prometheusHost=192.168.2.101,prometheusSegment=test-example,prometheusProcessSampleRate=50,prometheusElapsedSampleRate=50,debugLogPath=debug.log"```
+```
+export OPSIAN_OPTS="prometheusPort=9100,prometheusHost=192.168.2.101,prometheusSegment=test-example,prometheusProcessSampleRate=50,prometheusElapsedSampleRate=50,debugLogPath=debug.log"
+```
 
 You should be able to test that your configuration has worked by performing an http get on the /metrics endpoint of the specified port and IP. For example, with the previous configuration option:
 
-```curl "http://192.168.2.101:9100/metrics"```
+```
+curl "http://192.168.2.101:9100/metrics"
+```
 
 # Prometheus
 
 In order for Prometheus to import the data from the Opsian agent, you need to add it as a [Scrape Target](https://prometheus.io/docs/prometheus/latest/configuration/configuration/). In order to test that this has worked, query prometheus for “promfiler_cpu_profile” and check that the data is there.
+
+# Grafana Flamegraph Plugin
+
+## Install the Plugin
+Copy dist directory of the Grafana Flamegraph Panel to your plugin directory:
+
+```
+git clone https://github.com/Opsian/grafana-flamegraph-panel.git 
+cp -r dist/ /path/to/grafana-8.4.3/data/plugins/grafana-flamegraph-panel
+```
+
+You need to use our fork of the flamegraph panel since we’ve forked off a version that works with Grafana 6+. The original Grafana Flamegraph Plugin is unmaintained.
+
+## Enable unsigned plugins:
+In your `conf/defaults.ini` file, under the `[plugins]` section set the following line:
+
+```
+allow_loading_unsigned_plugins = grafana-flamegraph-panel
+```
+
+You should now restart Grafana and confirm that the plugin has been loaded.
+
+## Add a dashboard with a flamegraph panel inside
+Follow normal Grafana process for adding the panel and when adding the panel, set the following options:
+
+> Click in the top right corner “click to change visualisation”, pick “Flamegraph”
+> Setup the query (bottom of the panel)
+> Metrics Browser = promfiler_cpu_profile{}
+> Min Step = 1
+> Format = Table
+> Instant = On
+
+Save the dashboard
