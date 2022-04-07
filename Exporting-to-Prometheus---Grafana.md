@@ -52,13 +52,12 @@ allow_loading_unsigned_plugins = grafana-flamegraph-panel
 You should now restart Grafana and confirm that the plugin has been loaded.
 
 ## Add a dashboard with a flamegraph panel inside
-Follow normal Grafana process for adding the panel and when adding the panel, set the following options:
 
-> Click in the top right corner “click to change visualisation”, pick “Flamegraph”
-> Setup the query (bottom of the panel)
-> Metrics Browser = promfiler_cpu_profile{}
-> Min Step = 1
-> Format = Table
-> Instant = On
+Follow normal Grafana process for adding the panel and when adding the panel (https://grafana.com/docs/grafana/next/panels/working-with-panels/add-panel/). Then click in the top right corner “click to change visualisation” and pick “Flamegraph”. Then setup the query parameters, these are located in the bottom of the panel.
 
-Save the dashboard
+* Metrics Browser = `promfiler_cpu_profile{type="cpu"}` or `promfiler_cpu_profile{type="wallclock"}` depending upon which type of profiling data you want. You can also add in additional prometheus query parameters here in order to separate out different instances, for example using the `job` or `segment` query types, eg: `promfiler_cpu_profile{type="cpu",job="tezos-profiling"}`
+* Min Step = 1
+* Format = Table
+* Instant = On
+
+Save the dashboard and view it.
