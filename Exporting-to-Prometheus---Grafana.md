@@ -8,7 +8,7 @@ This guide assumes that you have a working Prometheus and Grafana instances, wit
 
 In order to use the Opsian agent, you need to add `opsian` as a dependency in your Ocaml project, our repo contains an [example](https://github.com/Opsian/opsian-ocaml/blob/main/examples/dune). In order to configure Opsian you need to set the `OPSIAN_OPTS` environment variable in the shell where the system is run. The normal Opsian agent options `apiKey`, `host`, `applicationVersion` and `agentId` are not used in prometheus mode. Here are the prometheus options:
 
- * `prometheusPort` - the local port to bind to. Required in order to enable prometheus.
+ * `prometheusPort` - the local port to bind to. Required in order to enable prometheus. Multiple ports can be provided, separated by `|` character, they will be attempted in the order provided and the first that succeeds at binding will be used.
  * `prometheusHost` - the local IP address to bind on. This is useful if you have a public IP address and private IP address on the same host and for security reasons you only want to bind to the private network. Optional, if not set the agent binds to `0.0.0.0`
  * `prometheusSegment` - sets the name to be used for a `segment` tag on the prometheus metrics. This can be used to separate out different hosts, apps or machines and give them separate profiles. Optional.
  * `prometheusProcessSampleRate` - sets the sample rate for process time profiling, often known as CPU time profiling.
